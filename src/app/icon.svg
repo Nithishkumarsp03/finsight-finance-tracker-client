@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+  <defs>
+    <linearGradient id="fs-bg" x1="4" y1="2" x2="36" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1c1c21" />
+      <stop offset="100%" stop-color="#070709" />
+    </linearGradient>
+    <linearGradient id="fs-stroke" x1="11" y1="10" x2="30" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#d4d4d8" />
+    </linearGradient>
+  </defs>
+  <rect x="1.5" y="1.5" width="37" height="37" rx="10" fill="url(#fs-bg)" stroke="rgba(255,255,255,0.18)" stroke-width="1.5" />
+  <path
+    d="M12.5 29V13.5C12.5 11.8431 13.8431 10.5 15.5 10.5H27.5"
+    stroke="url(#fs-stroke)"
+    stroke-width="3.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M12.5 20.5H22.5L27.5 15.5"
+    stroke="url(#fs-stroke)"
+    stroke-width="3.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <circle cx="27.5" cy="15.5" r="2.2" fill="#10b981" />
+</svg>

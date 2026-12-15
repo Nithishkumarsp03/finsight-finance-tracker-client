@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background-color: #08080a;
+  color: #fafafa;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  min-height: 100vh;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/[0.035] backdrop-blur-xl border border-white/[0.08] rounded-2xl;
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-colors duration-150 hover:bg-white/[0.06] hover:border-white/[0.15];
+  }
+
+  .glass-modal {
+    @apply bg-zinc-950/95 backdrop-blur-2xl border border-white/[0.12] rounded-2xl shadow-2xl;
+  }
+
+  .glass-input {
+    @apply bg-white/[0.04] border border-white/[0.1] text-white placeholder:text-zinc-500 rounded-xl px-3.5 py-2.5 text-sm min-h-[42px] transition-colors focus:outline-none focus:border-white/40 focus:bg-white/[0.07];
+  }
+
+  .btn-primary {
+    @apply bg-white text-black hover:bg-zinc-200 active:scale-[0.99] disabled:opacity-50 font-semibold rounded-xl transition-all;
+  }
+
+  .btn-glass {
+    @apply bg-white/[0.05] hover:bg-white/[0.1] active:scale-[0.99] text-zinc-100 border border-white/[0.1] rounded-xl font-medium transition-all;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Force native select options legible on dark glass */
+select option {
+  background-color: #09090b;
+  color: #fafafa;
+}
+
+/* Minimal scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
