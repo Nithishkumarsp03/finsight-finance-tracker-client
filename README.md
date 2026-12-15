@@ -80,13 +80,6 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for full details.
 
 ---
 
-## Screenshots & Demonstration
-
-- **Live Flow**: Launch both `server` (`:5050`) and `client` (`:3000`), visit `http://localhost:3000/register`, complete the 3-step **Welcome Tour** to set your currency/goal and auto-load 12 months of sample data (`Mar 2026 – Feb 2027`), and explore Overview, Expenses, Plans (with Backblaze B2 receipt preview), Accounts, Investments, and Auto-Sync.
-- *(Add screenshots or a short Loom/screen-recording link here before final submission if required by your reviewer.)*
-
----
-
 ## AI Development Experience (Code0)
 
 Code0 assisted throughout frontend architecture, UX iteration, debugging, and verification:
