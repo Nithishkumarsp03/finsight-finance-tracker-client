@@ -1,12 +1,15 @@
 import { NextResponse } from 'next/server';
 
+const cleanBackendEnv = process.env.BACKEND_URL
+  ? process.env.BACKEND_URL.trim().replace(/\/+$/, '')
+  : '';
+
 const CANDIDATE_BACKENDS = Array.from(
   new Set(
-    [
-      'http://127.0.0.1:5050',
-      process.env.BACKEND_URL,
-      'http://127.0.0.1:5000',
-    ].filter(Boolean)
+    (process.env.NODE_ENV === 'production' && cleanBackendEnv
+      ? [cleanBackendEnv]
+      : [cleanBackendEnv, 'http://127.0.0.1:5050', 'http://127.0.0.1:5000']
+    ).filter(Boolean)
   )
 );
 
