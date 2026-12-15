@@ -1,8 +1,8 @@
 'use client';
 
-import { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import api from '@/services/api';
+import api, { clearAccessToken, getAccessToken, setAccessToken } from '@/services/api';
 import { setDisplayPrefs } from '@/utils/format';
 
 const AuthContext = createContext(null);
@@ -10,25 +10,27 @@ const AuthContext = createContext(null);
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
+  const sessionEpochRef = useRef(0);
   const router = useRouter();
 
   const fetchMe = useCallback(async () => {
+    const epochAtStart = sessionEpochRef.current;
     try {
-      const token =
-        typeof window !== 'undefined' ? localStorage.getItem('finsight_access_token') : null;
+      const token = getAccessToken();
       if (!token) {
-        setUser(null);
-        setLoading(false);
+        if (sessionEpochRef.current === epochAtStart) {
+          setUser(null);
+        }
         return;
       }
       const res = await api.get('/auth/me');
+      if (sessionEpochRef.current !== epochAtStart) return;
       const u = res.data?.data?.user || null;
       if (u?.financePreferences) setDisplayPrefs(u.financePreferences);
       setUser(u);
     } catch {
-      if (typeof window !== 'undefined') {
-        localStorage.removeItem('finsight_access_token');
-      }
+      if (sessionEpochRef.current !== epochAtStart) return;
+      clearAccessToken();
       setUser(null);
     } finally {
       setLoading(false);
@@ -41,8 +43,12 @@ export function AuthProvider({ children }) {
 
   const login = async (email, password) => {
     const res = await api.post('/auth/login', { email, password });
-    const { user: loggedUser, accessToken } = res.data.data;
-    localStorage.setItem('finsight_access_token', accessToken);
+    const { user: loggedUser, accessToken } = res.data?.data || {};
+    if (!accessToken) {
+      throw new Error('Authentication token missing from server response');
+    }
+    sessionEpochRef.current += 1;
+    setAccessToken(accessToken);
     if (loggedUser?.financePreferences) setDisplayPrefs(loggedUser.financePreferences);
     setUser(loggedUser);
     return loggedUser;
@@ -50,20 +56,25 @@ export function AuthProvider({ children }) {
 
   const register = async (name, email, password) => {
     const res = await api.post('/auth/register', { name, email, password });
-    const { user: createdUser, accessToken } = res.data.data;
-    localStorage.setItem('finsight_access_token', accessToken);
+    const { user: createdUser, accessToken } = res.data?.data || {};
+    if (!accessToken) {
+      throw new Error('Authentication token missing from server response');
+    }
+    sessionEpochRef.current += 1;
+    setAccessToken(accessToken);
     if (createdUser?.financePreferences) setDisplayPrefs(createdUser.financePreferences);
     setUser(createdUser);
     return createdUser;
   };
 
   const logout = async () => {
+    sessionEpochRef.current += 1;
     try {
       await api.post('/auth/logout');
     } catch {
       // ignore
     } finally {
-      localStorage.removeItem('finsight_access_token');
+      clearAccessToken();
       setUser(null);
       router.push('/login');
     }
